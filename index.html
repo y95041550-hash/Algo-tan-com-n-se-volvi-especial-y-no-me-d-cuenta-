@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>La escuela del amor — Carta IV</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --night: #101522;
+  --paper: #f1e8d7;
+  --muted: #b9b5b1;
+  --gold: #c6a878;
+  --rose: #c98e9b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--paper);
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(76,91,128,.23), transparent 48%),
+    linear-gradient(180deg, #101522 0%, #151b2b 55%, #0d1220 100%);
+  font-family: 'DM Sans', sans-serif;
+}
+.stars, .stars::before, .stars::after {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 78% 13%, #e8d8b7 98%, transparent),
+    radial-gradient(1.5px 1.5px at 42% 32%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 88% 49%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 21% 62%, #d9dff5 98%, transparent),
+    radial-gradient(1px 1px at 67% 77%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 9% 85%, #e8d8b7 98%, transparent);
+  opacity: .55;
+}
+.stars::before { transform: translate(35px, 22px); opacity: .45; }
+.stars::after { transform: translate(-20px, 50px); opacity: .35; }
+.moon {
+  position: absolute;
+  top: 72px;
+  right: max(9%, calc((100vw - 900px)/2));
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #eee3c8;
+  box-shadow: 0 0 25px rgba(238,227,200,.18), 0 0 80px rgba(238,227,200,.12);
+}
+.moon::after {
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #121827;
+  left: 22px;
+  top: -10px;
+}
+header {
+  min-height: 390px;
+  padding: 105px 24px 65px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .34em;
+  font-size: .68rem;
+  margin-bottom: 22px;
+}
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: .95;
+  letter-spacing: .015em;
+  margin: 0;
+  max-width: 900px;
+}
+.subtitle {
+  margin-top: 25px;
+  color: #d3c9b9;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  letter-spacing: .12em;
+}
+.ornament { color: var(--gold); margin-top: 25px; letter-spacing: .7em; }
+main { position: relative; padding: 0 20px 90px; }
+.letter {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px);
+  background: linear-gradient(145deg, rgba(246,237,220,.97), rgba(231,219,198,.96));
+  color: #34313a;
+  border: 1px solid rgba(198,168,120,.55);
+  box-shadow: 0 25px 90px rgba(0,0,0,.32);
+  position: relative;
+}
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(154,125,88,.22);
+  pointer-events: none;
+}
+.letter-top {
+  text-align: center;
+  color: #947b5a;
+  font-size: .65rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  margin-bottom: 34px;
+}
+.letter h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin: 0 0 8px;
+  color: #34313a;
+}
+.rule { width: 55px; height: 1px; background: #b89b70; margin: 22px auto 34px; }
+.prose {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.48rem);
+  line-height: 1.72;
+  text-align: left;
+}
+.prose p { margin: 0 0 1.2em; }
+.prose p:last-child { margin-bottom: 0; }
+.signature {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.55rem;
+  color: #8d6570;
+  margin-top: 38px;
+}
+footer { text-align: center; padding: 0 20px 65px; color: #aaa6a4; }
+.footer-heart { color: var(--rose); font-size: 1.4rem; margin-bottom: 12px; }
+footer p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; letter-spacing: .04em; }
+footer small { color: #8f929b; }
+.reveal { opacity: 0; transform: translateY(18px); animation: appear 1.2s ease forwards; }
+@keyframes appear { to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 520px) {
+  header { min-height: 340px; padding-top: 110px; }
+  .moon { width: 55px; height: 55px; top: 35px; right: 12%; }
+  .moon::after { width: 52px; height: 52px; left: 16px; top: -7px; }
+  .letter { padding: 32px 25px; }
+  .letter::before { inset: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
+
+<header class="reveal">
+  <div class="eyebrow">Una carta para recordar dónde comenzó todo</div>
+  <h1>La escuela<br>del amor</h1>
+  <div class="subtitle">Carta IV</div>
+  <div class="ornament">✧　✦　✧</div>
+</header>
+
+<main>
+  <article class="letter reveal">
+    <div class="letter-top">Para Dafne · Con todo mi cariño</div>
+    <h2>La escuela del amor</h2>
+    <div class="rule"></div>
+    <div class="prose">
+      <p>Mañana será un día normal, tan normal como siempre, Espero poder verte aunque sea un rato, si mi malestar me lo permite , igual eso me interesa muy poco , con tal de saber que estás bien me siento conforme, faltan 3 días para que acabe el año y aprenda más cosas , no solo sobre estudios , en esta escuela, en este salón viví muchas cosas en tan poco tiempo , conocer amigos , los momentos fueron cosas que ya sabía que pasarían y aún así me emocionaron , te conocí un lunes y te veré  de nuevo en clases este lunes, que ironía haber conocido a el amor justo un lunes en el mes de marzo , la verdad si , fue un año muy divertido , y mi mejor chiste no lo dije en palabras , simplemente fue la acción que ocurrió poco a poco como para hacer reír el corazón de una chica no tan hablante como lo soy , y pues ese chiste poco tenía que ver con clases.</p>
+
+      <p>Tampoco tenía que ver algo con algún tema demasiado importante sobre algún historiador o de como ser buen ciudadano,</p>
+
+      <p>Solo que tenía que ver con lo que empecé a sentir un día que moleste a la brigadier de mi salón.</p>
+    </div>
+    <div class="signature">— Jhordan ♡</div>
+  </article>
+</main>
+
+<footer>
+  <div class="footer-heart">♡</div>
+  <p>Algunas de las mejores lecciones no aparecen en los libros.</p>
+  <small>Hecho con cariño, para Dafne.</small>
+</footer>
+</body>
+</html>
